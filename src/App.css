@@ -1,38 +1,518 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #f4f4f5;
+  color: #111827;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.app-header-left,
+.app-header-center,
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header-center {
+  flex: 1;
+  min-width: 200px;
+  justify-content: center;
+}
+
+.app-logo {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.header-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.header-field input,
+.header-field select {
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.btn-primary {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #5c4033;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.app-toolbar {
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.toolbar-banner.error {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+}
+
+.app-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.loading-bar {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 6px 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+}
+
+.calendar-fallback,
+.calendar-empty {
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.calendar-board {
+  flex: 1;
+  min-width: 0;
+  min-height: 480px;
+  background: #fff;
+  margin: 0 12px 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.calendar-grid {
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+.booking-block {
+  box-sizing: border-box;
+}
+
+.booking-block-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.booking-block-meta {
+  color: #334155;
+  font-size: 10px;
+}
+
+.booking-block-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.icon-chip {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  font-size: 9px;
+  font-weight: 700;
 }
 
-.App-link {
-  color: #61dafb;
+.booking-time-hint {
+  font-size: 9px;
+  color: #64748b;
+  margin-left: auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.25);
+  border: none;
+  cursor: pointer;
+}
+
+.booking-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background: #fff;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  overflow: auto;
+  padding: 16px 20px 24px;
+  box-sizing: border-box;
+}
+
+.booking-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.booking-panel-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panel-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.icon-btn {
+  border: none;
+  background: #f3f4f6;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.btn-brown {
+  background: #5c4033;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-brown.btn-small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-outline {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.btn-danger-outline {
+  border: 1px solid #ef4444;
+  color: #b91c1c;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.btn-outline-danger {
+  border: 1px solid #ef4444;
+  color: #b91c1c;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.status-scheduled {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+.status-cancelled,
+.status-no_show {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.status-checkedIn {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.panel-datetime {
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.panel-section {
+  margin: 16px 0;
+}
+
+.panel-section h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.client-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.client-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.client-name {
+  font-weight: 700;
+}
+
+.client-phone {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.client-meta {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.panel-notes {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.panel-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.panel-footer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.panel-meta {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 20px;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 12px;
+}
+
+.panel-meta div {
+  margin-bottom: 4px;
+}
+
+.panel-muted {
+  color: #6b7280;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.inline-banner.error {
+  padding: 8px;
+  background: #fef2f2;
+  border-radius: 6px;
+  color: #991b1b;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-layer-top {
+  z-index: 110;
+}
+
+.modal-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-panel.modal-wide {
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal-panel.modal-small {
+  max-width: 360px;
+}
+
+.modal-panel h2 {
+  margin-top: 0;
+}
+
+.modal-hint {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.radio-list {
+  margin: 16px 0;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.warning-text {
+  font-size: 12px;
+  color: #b45309;
+  margin-bottom: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.booking-form-fields .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.booking-form-fields input,
+.booking-form-fields select,
+.booking-form-fields textarea {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.inline-select {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-select select {
+  flex: 1;
+}
+
+.btn-tiny {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.error-boundary-fallback {
+  padding: 40px;
+  text-align: center;
+}
+
+.error-boundary-fallback button {
+  margin-top: 12px;
+  padding: 8px 16px;
 }
